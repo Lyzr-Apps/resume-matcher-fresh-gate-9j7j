@@ -1,0 +1,55 @@
+{
+  "agent_id": "699950b8711ecaca449d055e",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "match_score": {
+      "type": "number",
+      "description": "Match percentage score between 0 and 100"
+    },
+    "score_summary": {
+      "type": "string",
+      "description": "Brief explanation of the match score"
+    },
+    "match_level": {
+      "type": "string",
+      "description": "Overall match level: strong, moderate, or weak",
+      "enum": ["strong", "moderate", "weak"]
+    },
+    "gap_analysis": {
+      "type": "object",
+      "properties": {
+        "missing_skills": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of skills from the JD missing in the resume"
+        },
+        "experience_gaps": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Experience areas where the candidate falls short"
+        },
+        "missing_qualifications": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Certifications, education, or qualifications missing"
+        }
+      },
+      "required": ["missing_skills", "experience_gaps", "missing_qualifications"]
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "priority": { "type": "number", "description": "Priority rank (1 = highest)" },
+          "title": { "type": "string", "description": "Short recommendation title" },
+          "description": { "type": "string", "description": "Detailed actionable recommendation" }
+        },
+        "required": ["priority", "title", "description"]
+      },
+      "description": "Prioritized list of recommendations"
+    }
+  }
+}

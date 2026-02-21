@@ -1,0 +1,54 @@
+{
+  "agent_name": "Resume Match Agent",
+  "agent_id": "699950b8711ecaca449d055e",
+  "description": "Analyzes a user's resume against a target job description to produce a percentage match score with explanation, a detailed gap analysis of missing skills/experience/qualifications, and prioritized recommendations for resume improvement",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "match_score": "number",
+    "score_summary": "string",
+    "match_level": "string",
+    "gap_analysis": {
+      "missing_skills": [
+        "string"
+      ],
+      "experience_gaps": [
+        "string"
+      ],
+      "missing_qualifications": [
+        "string"
+      ]
+    },
+    "recommendations": [
+      {
+        "priority": "number",
+        "title": "string",
+        "description": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "match_score": 0,
+    "score_summary": "Brief explanation of the match score",
+    "match_level": "Overall match level: strong, moderate, or weak",
+    "gap_analysis": {
+      "missing_skills": [
+        "sample string"
+      ],
+      "experience_gaps": [
+        "sample string"
+      ],
+      "missing_qualifications": [
+        "sample string"
+      ]
+    },
+    "recommendations": [
+      {
+        "priority": 0,
+        "title": "Short recommendation title",
+        "description": "Detailed actionable recommendation"
+      }
+    ]
+  }
+}
